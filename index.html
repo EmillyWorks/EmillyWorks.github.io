@@ -18,23 +18,25 @@
       --display: "Playfair Display", Georgia, serif; --body: "Inter", system-ui, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    /* fundo: preto laqueado com brilho e luz dourada entrando em degradê (fixo, a página rola por cima) */
-    body { background-color: #0b0c0f; color: var(--fg); font-family: var(--body); line-height: 1.5; -webkit-font-smoothing: antialiased; position: relative; }
-    body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    /* fundo v3 (Pedro, 3/12): preto laqueado brilhante, luz dourada, arcos e fios de ouro no fundo, halo atrás do vídeo */
+    html { background: #0d0e12; overflow-x: hidden; }
+    body { overflow-x: clip; }
+    body { background: transparent; color: var(--fg); font-family: var(--body); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    header, nav, main, footer { position: relative; z-index: 1; }
+    .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
       background:
-        radial-gradient(1100px 620px at 92% -12%, rgba(241, 219, 145, .26), rgba(199, 164, 83, .10) 38%, transparent 66%),
-        radial-gradient(900px 560px at -12% 108%, rgba(199, 164, 83, .20), transparent 62%),
-        radial-gradient(700px 380px at 30% 38%, rgba(70, 80, 94, .30), transparent 70%),
-        linear-gradient(118deg, transparent 0 34%, rgba(255, 255, 255, .045) 42%, rgba(255, 255, 255, .012) 47%, transparent 55%),
-        linear-gradient(118deg, transparent 0 60%, rgba(241, 219, 145, .05) 64%, transparent 69%),
-        linear-gradient(180deg, #14161b 0%, #0a0b0e 46%, #111318 100%); }
-    body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        linear-gradient(90deg, transparent 6%, rgba(199, 164, 83, .55) 30%, rgba(241, 219, 145, .9) 50%, rgba(199, 164, 83, .55) 70%, transparent 94%) top / 100% 1px no-repeat,
-        radial-gradient(rgba(241, 219, 145, .07) 1px, transparent 1.4px) 0 0 / 26px 26px;
-      -webkit-mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .35) 40%, rgba(0, 0, 0, .55) 100%); mask-image: linear-gradient(180deg, #000 0, rgba(0, 0, 0, .35) 40%, rgba(0, 0, 0, .55) 100%); }
-    .hero h1 { background: linear-gradient(100deg, #fffaf0 0%, #f6f3eb 45%, #e9d9a8 78%, #c7a453 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        radial-gradient(60% 55% at 100% 0%, rgba(241, 219, 145, .30), rgba(199, 164, 83, .12) 45%, transparent 75%),
+        radial-gradient(50% 50% at 0% 100%, rgba(199, 164, 83, .26), transparent 70%),
+        radial-gradient(45% 40% at 22% 30%, rgba(92, 104, 122, .30), transparent 72%),
+        linear-gradient(122deg, transparent 0 30%, rgba(255, 255, 255, .10) 39%, rgba(255, 255, 255, .03) 44%, transparent 52%),
+        linear-gradient(122deg, transparent 0 56%, rgba(241, 219, 145, .09) 61%, transparent 67%),
+        linear-gradient(165deg, #23262e 0%, #121419 38%, #0b0c10 62%, #191b21 100%); }
+    .bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .bg::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #c7a453 25%, #f1db91 50%, #c7a453 75%, transparent); box-shadow: 0 0 18px rgba(241, 219, 145, .6); }
+    .hero h1 { background: linear-gradient(100deg, #fffaf0 0%, #f6f3eb 45%, #ecd9a0 75%, #c7a453 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero h1 em { -webkit-text-fill-color: var(--accent); }
+    .intro::before { content: ""; position: absolute; inset: -18% -14%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(241, 219, 145, .34), rgba(199, 164, 83, .14) 55%, transparent 100%); filter: blur(10px); }
+    .tabs { background: rgba(13, 14, 18, .82) !important; }
     img, video { display: block; max-width: 100%; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
@@ -85,6 +87,28 @@
   </style>
 </head>
 <body>
+  <div class="bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1db91"/><stop offset=".5" stop-color="#c7a453"/><stop offset="1" stop-color="#f1db91" stop-opacity=".2"/></linearGradient>
+        <radialGradient id="brilho"><stop offset="0" stop-color="#fff4cf"/><stop offset=".4" stop-color="#f1db91" stop-opacity=".6"/><stop offset="1" stop-color="#f1db91" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="none" stroke="url(#ouro)">
+        <circle cx="1380" cy="-60" r="520" stroke-width="1.4" opacity=".55"/>
+        <circle cx="1380" cy="-60" r="610" stroke-width=".8" opacity=".35"/>
+        <circle cx="1380" cy="-60" r="720" stroke-width=".6" opacity=".22"/>
+        <circle cx="-120" cy="1120" r="430" stroke-width="1.2" opacity=".45"/>
+        <circle cx="-120" cy="1120" r="530" stroke-width=".6" opacity=".25"/>
+        <path d="M-50 760 L1650 120" stroke-width=".9" opacity=".30"/>
+        <path d="M-50 820 L1650 180" stroke-width=".5" opacity=".18"/>
+      </g>
+      <g fill="url(#brilho)">
+        <circle cx="905" cy="152" r="9" opacity=".9"/><circle cx="1500" cy="430" r="6" opacity=".7"/>
+        <circle cx="300" cy="886" r="8" opacity=".8"/><circle cx="1180" cy="640" r="4" opacity=".6"/>
+        <circle cx="120" cy="230" r="4" opacity=".5"/><circle cx="1560" cy="860" r="7" opacity=".6"/>
+      </g>
+    </svg>
+  </div>
   <header class="hero">
     <div>
       <span class="hero__tag">Video Editor Portfolio</span>
