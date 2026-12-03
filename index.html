@@ -35,7 +35,7 @@
     .bg::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, #c7a453 25%, #f1db91 50%, #c7a453 75%, transparent); box-shadow: 0 0 18px rgba(241, 219, 145, .6); }
     .hero h1 { background: linear-gradient(100deg, #fffaf0 0%, #f6f3eb 45%, #ecd9a0 75%, #c7a453 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero h1 em { -webkit-text-fill-color: var(--accent); }
-    .intro::before { content: ""; position: absolute; inset: -18% -14%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(241, 219, 145, .34), rgba(199, 164, 83, .14) 55%, transparent 100%); filter: blur(10px); }
+    .destaques::before { content: ""; position: absolute; inset: -12% -10%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(241, 219, 145, .30), rgba(199, 164, 83, .12) 55%, transparent 100%); filter: blur(10px); }
     .tabs { background: rgba(13, 14, 18, .82) !important; }
     img, video { display: block; max-width: 100%; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -45,9 +45,16 @@
     .hero h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2.9rem, 7.6vw, 6rem); line-height: 1.02; margin: 22px 0 18px; letter-spacing: -.01em; }
     .hero h1 em { display: block; font-style: italic; color: var(--accent); font-size: .5em; margin-top: .25em; }
     .hero p { color: var(--muted); max-width: 560px; font-size: clamp(1rem, 1.5vw, 1.12rem); }
-    .intro { position: relative; border-radius: 6px; padding: 8px; background: linear-gradient(135deg, var(--gold), #7d6630 45%, var(--accent)); box-shadow: 0 30px 70px rgba(0, 0, 0, .6); }
-    .intro video { width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; background: #000; }
-    .intro__label { position: absolute; top: 20px; left: 20px; font-family: var(--display); font-style: italic; font-size: .95rem; background: rgba(8, 9, 11, .8); color: var(--accent); padding: .25em .8em; border-radius: 4px; pointer-events: none; }
+    /* 3 destaques no topo, em moldura dourada; o do meio maior */
+    .destaques { position: relative; display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 16px; align-items: center; }
+    .dest { position: relative; border-radius: 6px; padding: 5px; aspect-ratio: 9 / 16; background: linear-gradient(135deg, var(--gold), #7d6630 45%, var(--accent)); box-shadow: 0 26px 60px rgba(0, 0, 0, .6); text-align: left; transition: transform .25s, box-shadow .25s; }
+    .dest:nth-child(2) { box-shadow: 0 0 40px rgba(241, 219, 145, .25), 0 26px 60px rgba(0, 0, 0, .6); }
+    .dest:hover { transform: translateY(-4px); }
+    .dest img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+    .dest .card__play { top: 14px; right: 14px; }
+    .dest__info { position: absolute; inset: auto 5px 5px 5px; padding: 36px 10px 10px; background: linear-gradient(transparent, rgba(8, 9, 11, .92)); border-radius: 0 0 2px 2px; }
+    .dest__info b { display: block; font-family: var(--display); font-style: italic; font-weight: 500; font-size: .9rem; line-height: 1.2; color: var(--fg); }
+    .dest__info span { font-size: .62rem; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; }
     @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
     .stats { display: flex; flex-wrap: wrap; gap: 28px 48px; margin-top: 32px; }
     .stat b { display: block; font-family: var(--display); font-weight: 700; font-size: 2.6rem; line-height: 1; color: var(--accent); }
@@ -116,10 +123,7 @@
       <p>Talking heads, reels, product and UGC ads, documentaries, motion graphics and AI video. Clean cuts, on-brand captions, music and sound design. Tap any video to watch it here.</p>
       <div class="stats" id="stats"></div>
     </div>
-    <div class="intro" id="intro">
-      <video src="assets/videos/emilly-campos-intro.mp4" poster="assets/videos/emilly-campos-intro-thumb.jpg" controls playsinline preload="metadata"></video>
-      <span class="intro__label">Meet Emilly</span>
-    </div>
+    <div class="destaques" id="destaques" aria-label="Featured work"></div>
   </header>
 
   <nav class="tabs" aria-label="Categories"><div class="tabs__in" id="tabs"></div></nav>
@@ -133,7 +137,7 @@
     <div class="modal__nav"><button id="prev">Prev</button><span id="count"></span><button id="next">Next</button></div>
   </div>
 
-  <script src="assets/js/videos.js"></script>
-  <script src="assets/js/work.js"></script>
+  <script src="assets/js/videos.js?v=3"></script>
+  <script src="assets/js/work.js?v=3"></script>
 </body>
 </html>

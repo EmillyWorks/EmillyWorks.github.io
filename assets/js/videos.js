@@ -1,6 +1,8 @@
 /* Vídeos do portfólio da Emilly Campos (ordem = ordem na página). Último argumento false = 16:9; sem ele = vertical 9:16.
    Os 28 vídeos que ela e o Álefe mandaram + extras em inglês só dela (do portfólio da Raiane). */
 const V = (slug, titulo, categoria, vertical = true) => ({ titulo, categoria, vertical, src: `assets/videos/${slug}.mp4`, poster: `assets/videos/${slug}-thumb.jpg` });
+/* 3 vídeos em destaque no topo, no lugar do vídeo de apresentação (Pedro, 3/12: a apresentação ainda vai ser editada) */
+const DESTAQUES = ["shapewear-product-ad", "sleep-better-talking-head", "reformation-reel"];
 const VIDEOS = [
   V("sleep-better-talking-head", "Sleep Better · Spanish Talking Head", "motion"),
   V("talking-head-reel-1", "Talking-Head Reel for Social Media", "reels"),
